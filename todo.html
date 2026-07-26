@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>My To-Do ✦ The Great</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Dancing+Script:wght@600;700&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+  <div class="sky">
+    <div class="nebula nebula-1"></div>
+    <div class="nebula nebula-2"></div>
+    <canvas id="stars-canvas"></canvas>
+    <canvas id="shooting-canvas"></canvas>
+  </div>
+
+  <div class="top-buttons">
+    <a href="index.html" class="top-btn team-btn">← HOME</a>
+  </div>
+
+  <header class="hero">
+    <h1 class="title"><span class="sparkle">☾</span> My To-Do</h1>
+    <p class="subtitle">Little tasks under a wide, wide sky</p>
+  </header>
+
+  <section class="todo-page">
+    <div class="todo-form-card">
+      <h2 class="form-title">✨ ADD a New Task</h2>
+
+      <div class="form-group">
+        <label for="todo-task">📝 Task Name</label>
+        <input type="text" id="todo-task" placeholder="what needs doing?"/>
+      </div>
+
+      <div class="form-group">
+        <label for="todo-expected">🎯 Expected Completion Date</label>
+        <input type="date" id="todo-expected"/>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="todo-start">🌅 Start Date</label>
+          <input type="date" id="todo-start"/>
+        </div>
+        <div class="form-group">
+          <label for="todo-end">🌙 End Date</label>
+          <input type="date" id="todo-end"/>
+        </div>
+      </div>
+
+      <button id="todo-add" class="add-task-btn">✦ Add Task</button>
+    </div>
+
+    <div class="todo-list-card">
+      <h2 class="form-title">🌟 Your tasks</h2>
+      <ul id="todo-list"></ul>
+    </div>
+  </section>
+
+  <footer class="footer">made under the same sky, just for you ✦</footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/todo.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', renderTodos);
+  </script>
+</body>
+</html>

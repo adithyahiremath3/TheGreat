@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>The GREAT ✦</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Dancing+Script:wght@600;700&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+  <!-- Layered starry background -->
+  <div class="sky">
+    <div class="nebula nebula-1"></div>
+    <div class="nebula nebula-2"></div>
+    <canvas id="stars-canvas"></canvas>
+    <canvas id="shooting-canvas"></canvas>
+  </div>
+
+  <!-- Top-LEFT buttons -->
+  <div class="top-buttons-left">
+    <button class="top-btn news-btn" id="news-btn">
+      <span class="btn-icon">📰</span> NEWS
+    </button>
+    <button class="top-btn fact-btn" id="fact-btn">
+      <span class="btn-icon">💡</span> DID YOU KNOW
+    </button>
+  </div>
+
+  <!-- Top-right buttons -->
+  <div class="top-buttons">
+    <a href="team.html" class="top-btn team-btn">
+      <span class="btn-icon">✦</span> TEAM
+    </a>
+    <a href="todo.html" class="top-btn todo-btn">
+      <span class="moon-icon">☾</span> MY TO-DO
+    </a>
+  </div>
+
+  <!-- Hero -->
+  <header class="hero">
+    <h1 class="title"><span class="sparkle">✦</span> THE GREAT <span class="sparkle">✦</span></h1>
+    <p class="subtitle">A small sky, built for times when bordem strikes you :> </p>
+  </header>
+
+  <!-- Info Card -->
+  <section class="info-card">
+    <div class="info-left">
+      <span class="right-now">Right now</span>
+      <span class="time" id="time">2:05 AM</span>
+      <span class="date" id="date-day">Sunday, July 26, 2026</span>
+    </div>
+    <div class="divider"></div>
+    <div class="info-right" id="weather-card">
+      <div class="weather-icon">⛅</div>
+      <div class="weather-info">
+        <span class="temp" id="weather-temp">27<sup>°C</sup></span>
+        <span class="weather-desc" id="weather-desc">mostly clear</span>
+      </div>
+      <span class="arrow">→</span>
+    </div>
+  </section>
+
+  <!-- Tiles -->
+  <section class="tiles">
+    <a href="https://spotify.com" target="_blank" class="tile">
+      <div class="tile-icon">♪</div>
+      <h3>Spotify</h3>
+      <p>for when it's a song kind of mood</p>
+    </a>
+    <a href="https://youtube.com" target="_blank" class="tile">
+      <div class="tile-icon">▶</div>
+      <h3>YouTube</h3>
+      <p>fall down a tab or two</p>
+    </a>
+    <a href="https://sudoku.com" target="_blank" class="tile">
+      <div class="tile-icon">▦</div>
+      <h3>Sudoku</h3>
+      <p>quiet the brain, one grid at a time</p>
+    </a>
+    <a href="https://bored.com" target="_blank" class="tile">
+      <div class="tile-icon">☾</div>
+      <h3>Bored.com</h3>
+      <p>random internet, on purpose</p>
+    </a>
+    <a href="https://monkeytype.com" target="_blank" class="tile">
+      <div class="tile-icon">⌨</div>
+      <h3>Monkeytype</h3>
+      <p>race your own fingers</p>
+    </a>
+    <div class="tile tile-special" id="recommender-tile">
+      <div class="tile-icon">✦</div>
+      <h3>Recommender</h3>
+      <p>tell it your mood, it'll do the picking</p>
+    </div>
+  </section>
+
+  <footer class="footer"> ☉ Made for fun by the sun ☉ </footer>
+
+  <!-- Weather Modal -->
+  <div id="weather-modal" class="modal hidden">
+    <div class="modal-content">
+      <span class="close" data-close="weather-modal">&times;</span>
+      <h2>🌤️ 5-Day Forecast</h2>
+      <div id="forecast-container"></div>
+    </div>
+  </div>
+
+  <!-- Recommender Modal -->
+  <div id="recommender-modal" class="modal hidden">
+    <div class="modal-content">
+      <span class="close" data-close="recommender-modal">&times;</span>
+      <h2>✦ Your Recommender Buddy</h2>
+
+      <div id="rec-step-1">
+        <h3>✨ How are you feeling today? ✨</h3>
+        <div class="options">
+          <button class="opt" data-mood="happy">😄 Happy</button>
+          <button class="opt" data-mood="sad">😢 Sad</button>
+          <button class="opt" data-mood="romantic">💖 Romantic</button>
+          <button class="opt" data-mood="excited">🤩 Excited</button>
+          <button class="opt" data-mood="chill">😌 Chill</button>
+          <button class="opt" data-mood="bored">🥱 Bored</button>
+          <button class="opt" data-mood="anxious">😰 Anxious</button>
+          <button class="opt" data-mood="nostalgic">🌙 Nostalgic</button>
+        </div>
+      </div>
+
+      <div id="rec-step-2" class="hidden">
+        <h3>💫 What would you like to do? 💫</h3>
+        <div class="options">
+          <button class="opt" data-choice="movie">🎬 Movie</button>
+          <button class="opt" data-choice="song">🎵 Song</button>
+          <button class="opt" data-choice="food">🍕 Food</button>
+          <button class="opt" data-choice="book">📚 Book</button>
+          <button class="opt" data-choice="game">🎮 Chill Game</button>
+          <button class="opt" data-choice="activity">🎨 Time Pass</button>
+          <button class="opt" data-choice="riddle">🧩 Riddle</button>
+          <button class="opt" data-choice="quote">💭 Quote</button>
+        </div>
+        <button id="rec-back" class="back-btn">⬅ back</button>
+      </div>
+
+      <div id="rec-results" class="hidden">
+        <h3 id="rec-results-title">top 5</h3>
+        <div id="rec-results-list"></div>
+        <button id="rec-restart" class="back-btn">↻ try again</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- News Modal -->
+  <div id="news-modal" class="modal hidden">
+    <div class="modal-content news-modal-content">
+      <span class="close" data-close="news-modal">&times;</span>
+
+      <div class="news-header">
+        <h2>📰 Top Stories</h2>
+        <span class="news-updated" id="news-updated">Just now</span>
+      </div>
+
+      <!-- Search bar -->
+      <div class="news-search-wrap">
+        <span class="news-search-icon">🔍</span>
+        <input
+          type="text"
+          id="news-search"
+          class="news-search"
+          placeholder="Search headlines..."
+          autocomplete="off"
+        />
+      </div>
+
+      <!-- Category tabs -->
+      <div class="news-tabs" id="news-tabs">
+        <button class="news-tab active" data-cat="all">✦ All</button>
+        <button class="news-tab" data-cat="🌍 World">🌍 World</button>
+        <button class="news-tab" data-cat="💻 Tech">💻 Tech</button>
+        <button class="news-tab" data-cat="💼 Business">💼 Business</button>
+        <button class="news-tab" data-cat="⚽ Sports">⚽ Sports</button>
+        <button class="news-tab" data-cat="🎬 Entertainment">🎬 Entertainment</button>
+        <button class="news-tab" data-cat="🔬 Science">🔬 Science</button>
+        <button class="news-tab" data-cat="🏥 Health">🏥 Health</button>
+      </div>
+
+      <!-- Content area -->
+      <div id="news-loading" class="news-loading">
+        <div class="news-skeleton"></div>
+        <div class="news-skeleton"></div>
+        <div class="news-skeleton"></div>
+      </div>
+      <div id="news-container"></div>
+      <div id="news-empty" class="news-empty hidden">
+        <div class="empty-icon">✦</div>
+        <p>No stories match your search</p>
+      </div>
+
+      <div class="news-actions">
+        <button id="news-refresh" class="back-btn">↻ Refresh</button>
+        <span class="news-hint">💡 Press <kbd>N</kbd> anywhere to open • <kbd>Esc</kbd> to close</span>
+      </div>
+    </div>
+  </div>
+
+<!-- Did You Know Modal -->
+<div id="fact-modal" class="modal hidden">
+  <div class="modal-content fact-modal-content">
+    <span class="close" data-close="fact-modal">&times;</span>
+
+    <!-- Header with stats -->
+    <div class="fact-header">
+      <div>
+        <h2>💡 Did You Know?</h2>
+        <span class="fact-source" id="fact-source">✦ loading a spark of wonder...</span>
+      </div>
+      <div class="fact-counter" id="fact-counter" title="Facts explored this session">
+        <span class="fact-counter-icon">✦</span>
+        <span id="fact-count-num">0</span>
+      </div>
+    </div>
+
+    <!-- Category tabs -->
+    <div class="fact-tabs" id="fact-tabs">
+      <button class="fact-tab active" data-cat="random">✦ Surprise Me</button>
+      <button class="fact-tab" data-cat="useless">🎲 Random</button>
+      <button class="fact-tab" data-cat="world">🌍 World</button>
+      <button class="fact-tab" data-cat="history">📜 History</button>
+      <button class="fact-tab" data-cat="year">📅 Year</button>
+      <button class="fact-tab" data-cat="movie">🎬 Movies</button>
+      <button class="fact-tab" data-cat="number">🔢 Numbers</button>
+    </div>
+
+    <!-- Fact card -->
+    <div class="fact-card-wrap">
+      <div id="fact-loading" class="fact-loading">
+        <div class="fact-spinner">✦</div>
+        <p>Finding something amazing...</p>
+      </div>
+
+      <div id="fact-card" class="fact-card hidden">
+        <div class="fact-quote-mark">"</div>
+        <div class="fact-icon" id="fact-icon">💡</div>
+        <p class="fact-text" id="fact-text"></p>
+        <div class="fact-quote-mark fact-quote-close">"</div>
+
+        <!-- Reveal answer button (only shown for trivia) -->
+        <button id="fact-reveal" class="fact-reveal-btn hidden">
+          👁 Reveal Answer
+        </button>
+      </div>
+    </div>
+
+    <!-- Action buttons -->
+    <div class="fact-actions">
+      <div class="fact-action-left">
+        <button id="fact-new" class="fact-new-btn">
+          <span class="fact-btn-icon">✨</span>
+          <span>Another Fact</span>
+        </button>
+        <button id="fact-copy" class="fact-icon-btn" title="Copy fact">
+          📋
+        </button>
+        <button id="fact-share" class="fact-icon-btn" title="Share fact">
+          🔗
+        </button>
+      </div>
+      <span class="fact-hint">
+        <kbd>F</kbd> open • <kbd>Space</kbd> next • <kbd>Esc</kbd> close
+      </span>
+    </div>
+  </div>
+</div>
+
+  <script src="js/weather.js"></script>
+  <script src="js/data/mood.js"></script>
+  <script src="js/recommender.js"></script>
+  <script src="js/news.js"></script>
+  <script src="js/facts.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
