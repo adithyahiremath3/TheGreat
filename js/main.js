@@ -156,3 +156,35 @@ if (weatherCard) {
     if (typeof loadForecast === 'function') loadForecast();
   });
 }
+
+// ===== Google Search Bar =====
+const searchForm = document.getElementById('google-search-form');
+const searchInput = document.getElementById('google-search-input');
+
+if (searchForm) {
+  searchForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const query = searchInput.value.trim();
+    if (query) {
+      // Open Google search in a new tab
+      const googleUrl = `https://www.google.com/search?q=${encodeURIComponent(query)}`;
+      window.open(googleUrl, '_blank');
+      searchInput.value = ''; // clear after search
+    }
+  });
+}
+
+const placeholders = [
+  "why is the sky blue?",
+  "how to fold origami cranes",
+  "best lo-fi playlists",
+  "recipes for a rainy day",
+  "meaning of life...",
+  "cute cat videos",
+  "how do stars form?",
+  "easy DIY crafts"
+];
+
+if (searchInput) {
+  searchInput.placeholder = placeholders[Math.floor(Math.random() * placeholders.length)];
+}
